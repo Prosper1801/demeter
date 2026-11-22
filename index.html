@@ -1,465 +1,367 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Déméter - Écosystème Anti-Gaspillage Agricole</title>
-    <style>
-        :root {
-            --primary: #1b4332;
-            --accent: #2d6a4f;
-            --light-bg: #f8f9fa;
-            --text-main: #212529;
-            --text-muted: #6c757d;
-            --border-radius: 12px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Déméter — Préserver aujourd’hui. Vendre au bon moment.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--surface:#fff;--ink:#16231c;--muted:#5b6b62;--primary:#1b4332;--on-primary:#fff;--accent:#2d6a4f;--gold:#9a7424;--line:#dcd8cb;--soft:#e9efe9;--deep:#2a1f18;--on-deep:#fff;--deep-muted:#eadfd3;--head:rgba(246,244,238,.94);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--surface:#16261d;--ink:#eef2ee;--muted:#9fb1a5;--primary:#52b788;--on-primary:#0f1a14;--accent:#74c69d;--gold:#d9b660;--line:#2a3d32;--soft:#1c3126;--deep:#1d1511;--head:rgba(15,26,20,.94);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a14;--surface:#16261d;--ink:#eef2ee;--muted:#9fb1a5;--primary:#52b788;--on-primary:#0f1a14;--accent:#74c69d;--gold:#d9b660;--line:#2a3d32;--soft:#1c3126;--deep:#1d1511;--head:rgba(15,26,20,.94);color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;color:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--head);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font:600 1.35rem Fraunces,Georgia,serif;color:var(--primary);text-decoration:none;letter-spacing:-.3px}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500}
+nav a.cta{background:var(--primary);color:var(--on-primary);padding:8px 14px;border-radius:8px}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:600;font-size:1rem;text-decoration:none;border:1.5px solid var(--primary);cursor:pointer;font-family:inherit;text-align:center}
+.btn-p{background:var(--primary);color:var(--on-primary)}
+.btn-o{background:transparent;color:var(--primary)}
+section{padding:68px 0}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:620px}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin-bottom:14px;letter-spacing:-.4px}
+/* hero */
+.hero{padding:48px 0 56px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,7vw,3.7rem);letter-spacing:-1px;margin-bottom:18px}
+.hero .lead{margin-bottom:26px}
+.ctas{display:flex;flex-direction:column;gap:10px;max-width:380px}
+.more{display:inline-block;margin-top:16px;color:var(--accent);font-weight:600;text-decoration:none;font-size:.95rem}
+.viz{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+.viz svg{width:100%;height:auto;display:block}
+.viz .n{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.viz .d{fill:var(--primary)}
+.viz text{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.viz .dt{fill:var(--on-primary)}
+.viz .s{font-weight:400;font-size:10.5px;fill:var(--muted)}
+.viz .l{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 5;fill:none}
+@media(prefers-reduced-motion:no-preference){.viz .l{animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.15fr .85fr}.ctas{flex-direction:row;max-width:none}}
+/* problème */
+.two{display:grid;gap:18px;margin-top:30px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{font-size:1.25rem;margin-bottom:14px}
+.card ul{list-style:none}
+.card li{padding:9px 0 9px 22px;position:relative;border-top:1px solid var(--line);color:var(--muted);font-size:.97rem}
+.card li:first-child{border-top:0}
+.card li::before{content:"";position:absolute;left:2px;top:18px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.fig{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.fig div{flex:1 1 240px}
+.fig b{display:block;font:600 1.9rem Fraunces,Georgia,serif;color:var(--primary)}
+.fig span{font-size:.88rem;color:var(--muted)}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+/* étapes */
+.band{background:var(--soft)}
+.steps{display:grid;gap:14px;margin-top:30px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 66px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--primary);color:var(--on-primary);font:600 1rem Fraunces,Georgia,serif;display:grid;place-items:center}
+.step h3{font-size:1.1rem;margin-bottom:4px}
+.step p{font-size:.93rem;color:var(--muted)}
+@media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr)}.step{padding:64px 18px 20px}.step::before{left:18px;top:18px}}
+/* espaces */
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.val{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-family:Fraunces,Georgia,serif;font-size:1.02rem;color:var(--ink)}
+.note{margin-top:20px;font-size:.9rem;color:var(--muted)}
+/* logistique */
+.log{display:grid;gap:12px;margin-top:26px}
+.log div{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px;font-weight:500}
+@media(min-width:760px){.log{grid-template-columns:1fr 1fr}}
+.later{display:inline-block;margin-top:18px;font-size:.88rem;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+/* cta */
+.final{background:var(--deep);color:var(--on-deep)}
+.final h2{color:var(--on-deep)}
+.final .lead{color:var(--deep-muted)}
+.final .wrap{max-width:640px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.pick button{flex:1 1 220px;padding:12px 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.pick button.on{background:#fff;color:#1b4332}
+.fg{margin-top:16px}
+.fg label{display:block;font-size:.9rem;font-weight:600;margin-bottom:6px;color:#fff}
+.fg input,.fg select{width:100%;padding:13px 14px;border-radius:9px;border:1px solid #2d6a4f;background:#fff;color:#16231c;font:1rem Inter,sans-serif}
+.sub{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:10px;background:#52b788;color:#0f1a14;font:700 1.05rem Inter,sans-serif;cursor:pointer}
+.sub:disabled{opacity:.7;cursor:not-allowed}
+.wa{display:block;text-align:center;margin-top:16px;color:#d8f3dc;font-size:.95rem}
+footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--muted)}
+footer b{font-family:Fraunces,Georgia,serif;color:var(--primary)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
+.tab{display:none}.tab.on{display:block}
+nav a.act{color:var(--primary);box-shadow:0 2px 0 var(--accent);padding-bottom:3px}
+.hcta{background:var(--primary);color:var(--on-primary);border:0;padding:8px 14px;border-radius:8px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+@media(max-width:700px){header .wrap{height:auto;flex-wrap:wrap;padding-top:8px}nav{order:3;width:100%;overflow-x:auto;gap:20px;padding:6px 0 8px;white-space:nowrap}}
+.big{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.big>div{flex:1 1 240px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.big b{display:block;font:600 2.6rem/1.05 Fraunces,Georgia,serif;color:var(--primary);margin-bottom:8px}
+.big span{color:var(--muted);font-size:.95rem}
+.viz.mid{max-width:480px;margin:30px auto 0}
+.two{margin-bottom:0}.viz.mid+.two{margin-top:30px}
+.teaser{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.teaser a{color:var(--accent);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.93rem;background:var(--surface)}
+.close{margin-top:44px;padding:32px 24px;border-radius:16px;background:var(--deep);text-align:center}
+.close h3{color:#fff;font-size:1.5rem;margin-bottom:8px}
+.close p{color:var(--deep-muted);margin-bottom:18px}
+.close .btn{background:#52b788;border-color:#52b788;color:#0f1a14}
+@media(min-width:860px){.steps.s3{grid-template-columns:repeat(3,1fr)}}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        body {
-            background-color: var(--light-bg);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding: 20px 16px;
-        }
-
-        /* Hero */
-        .hero {
-            max-width: 600px;
-            margin: 30px auto 20px auto;
-            text-align: center;
-        }
-
-        .badge {
-            display: inline-block;
-            background-color: #e8f5e9;
-            color: var(--accent);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            font-size: 2.8rem;
-            color: var(--primary);
-            letter-spacing: -1px;
-            margin-bottom: 16px;
-        }
-
-        .description {
-            font-size: 1.05rem;
-            color: #495057;
-            margin-bottom: 28px;
-        }
-
-        .cta-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 14px 20px;
-            border-radius: var(--border-radius);
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            text-align: center;
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            color: #ffffff;
-        }
-
-        .btn-whatsapp {
-            background-color: #128c7e;
-            color: #ffffff;
-        }
-
-        .btn-whatsapp-center {
-            max-width: 320px;
-            margin: 24px auto 0 auto;
-        }
-
-        .disclaimer {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-style: italic;
-        }
-
-        /* Common Section Styles */
-        .section-card {
-            max-width: 600px;
-            margin: 40px auto;
-            padding: 24px 16px;
-            background-color: #ffffff;
-            border-radius: var(--border-radius);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-
-        .section-title {
-            font-size: 1.6rem;
-            color: var(--primary);
-            margin-bottom: 8px;
-            text-align: center;
-        }
-
-        .section-subtitle {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        /* Problem Section */
-        .stat-card {
-            background-color: #fdfbf7;
-            border-left: 4px solid #e63946;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-        }
-
-        .stat-number {
-            font-size: 1.7rem;
-            font-weight: 700;
-            color: #d62828;
-            margin-bottom: 4px;
-        }
-
-        .stat-text {
-            font-size: 0.95rem;
-            color: #333333;
-        }
-
-        /* Solution Section */
-        .step-card {
-            background-color: #f4f9f5;
-            border-left: 4px solid var(--accent);
-            padding: 18px 16px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-        }
-
-        .step-badge {
-            display: inline-block;
-            background-color: var(--primary);
-            color: #ffffff;
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 2px 10px;
-            border-radius: 12px;
-            margin-bottom: 8px;
-        }
-
-        .step-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-
-        .step-text {
-            font-size: 0.95rem;
-            color: #333333;
-        }
-
-        /* Field Section */
-        .field-card {
-            background-color: #fafafa;
-            border: 1px solid #e9ecef;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-        }
-
-        .field-tag {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-            display: block;
-        }
-
-        .field-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-
-        .field-text {
-            font-size: 0.95rem;
-            color: #495057;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            max-width: 600px;
-            margin: 40px auto 20px auto;
-            padding: 28px 20px;
-            background-color: var(--primary);
-            color: #ffffff;
-            border-radius: var(--border-radius);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-        }
-
-        .cta-title {
-            font-size: 1.8rem;
-            color: #ffffff;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-
-        .cta-subtitle {
-            font-size: 0.95rem;
-            color: #d8f3dc;
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #f8f9fa;
-        }
-
-        .form-group input, 
-        .form-group select {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 8px;
-            border: 1px solid #2d6a4f;
-            background-color: #ffffff;
-            font-size: 1rem;
-            color: var(--text-main);
-            outline: none;
-        }
-
-        .btn-submit {
-            display: block;
-            width: 100%;
-            padding: 14px 20px;
-            background-color: #52b788;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 20px;
-        }
-
-        .btn-submit:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        footer {
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 30px;
-            padding-bottom: 20px;
-        }
-    </style>
+:root{--img-close:url('rejoindre.jpg')}
+.ph{position:relative;padding:72px 0 140px;background:linear-gradient(180deg,rgba(15,10,6,.5) 0%,rgba(15,10,6,.72) 55%,var(--bg) 100%),var(--img,none) var(--pos,center) / cover no-repeat,radial-gradient(120% 90% at 15% 0%,#9c3a22 0%,#4a2418 55%,#2a1f18 100%)}
+.ph h1,.ph h2{color:#fff}
+.ph .lead{color:rgba(255,255,255,.9)}
+.ph .eyebrow{color:#efcf82}
+.strip{position:relative;height:230px;border-radius:16px;overflow:hidden;margin-top:28px;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(15,10,6,0) 40%,rgba(15,10,6,.8) 100%),var(--img,none) var(--pos,center) / cover no-repeat,radial-gradient(120% 120% at 20% 0%,#9c3a22 0%,#4a2418 60%,#2a1f18 100%)}
+.strip figcaption{color:#fff;font:500 1.05rem Fraunces,Georgia,serif;padding:18px 20px}
+.close,.final{background:linear-gradient(rgba(15,10,6,.62),rgba(15,10,6,.8)),var(--img-close) center/cover no-repeat,var(--deep)}
+@media(min-width:860px){.strip{height:300px}}
+</style>
 </head>
 <body>
 
-    <!-- 1. HERO -->
-    <section class="hero">
-        <span class="badge">Phase d'expérimentation</span>
-        <h1>Déméter</h1>
-        <p class="description">
-            Au Togo, de nombreuses récoltes perdent leur valeur avant de trouver un acheteur. Déméter aide producteurs et acheteurs à se rencontrer au bon moment.
-        </p>
-        <div class="cta-group">
-            <a href="#contact" class="btn btn-primary">Rejoindre le réseau</a>
-            <a href="https://wa.me/22899582583?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20D%C3%A9m%C3%A9ter." class="btn btn-whatsapp" target="_blank" rel="noopener">Nous contacter sur WhatsApp</a>
-        </div>
-        <p class="disclaimer">Expérimentation en cours avec des fermes et acheteurs locaux.</p>
-    </section>
+<header>
+  <div class="wrap">
+    <a href="#accueil" class="brand">Déméter</a>
+    <nav id="nav">
+      <a href="#accueil">Accueil</a>
+      <a href="#producteurs">Producteurs</a>
+      <a href="#consommateurs">Consommateurs</a>
+      <a href="#a-propos">À propos</a>
+    </nav>
+    <button type="button" class="hcta" data-go="">Rejoindre</button>
+  </div>
+</header>
 
-    <!-- 2. LE PROBLÈME -->
-    <section class="section-card">
-        <h2 class="section-title">Le constat sur le terrain</h2>
-        <p class="section-subtitle">Pourquoi tant de récoltes perdent-elles leur valeur ?</p>
+<main>
 
-        <div class="stat-card">
-            <div class="stat-number">46 Milliards FCFA</div>
-            <p class="stat-text">C'est l'estimation des pertes annuelles de fruits et légumes au Togo selon le PNUD, principalement en raison des défis de conservation.</p>
-        </div>
+<!-- ============ ONGLET 1 : ACCUEIL ============ -->
+<div class="tab on" id="tab-accueil">
+<section class="hero ph" style="--img:url('hero-accueil.jpg');--pos:center 40%">
+  <div class="wrap">
+    <p class="eyebrow">Préserver aujourd’hui. Vendre au bon moment.</p>
+    <h1>Derrière chaque assiette, il y a un champ.</h1>
+    <p class="lead">Déméter connecte les producteurs agricoles aux restaurants, hôtels et transformateurs du Togo, et organise la livraison de la ferme à l’acheteur.</p>
+  </div>
+</section>
 
-        <div class="stat-card">
-            <div class="stat-number">42 % à 90 %</div>
-            <p class="stat-text">De pertes de tomates observées dans la région des Savanes : 42 % pendant la grande saison et jusqu'à 90 % pendant la petite saison.</p>
-        </div>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Le constat</p>
+    <h2>Des récoltes qui perdent leur valeur avant de trouver preneur.</h2>
+    <p class="lead">Dans la région des Savanes, les pertes de tomates atteignent des niveaux que peu de métiers pourraient supporter.</p>
+    <div class="big">
+      <div><b>42 %</b><span>de pertes pendant la grande saison.</span></div>
+      <div><b>90 %</b><span>de pertes pendant la petite saison.</span></div>
+    </div>
+    <p class="note">Une fois récoltée, une tomate doit trouver un acheteur, être triée et transportée, vite. Sans coordination, la valeur s’évapore.</p>
+    <figure class="strip" style="--img:url('constat.jpg');--pos:center 60%"><figcaption>Des récoltes qui attendent un acheteur.</figcaption></figure>
+  </div>
+</section>
 
-        <div class="stat-card">
-            <div class="stat-number">Une course contre le temps</div>
-            <p class="stat-text">Aujourd'hui, une fois récolté, un produit doit rapidement trouver un acheteur, être transporté et trié. Sans coordination préalable, la valeur s'évapore.</p>
-        </div>
-    </section>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Notre solution</p>
+    <h2>Mettre en relation. Livrer.</h2>
+    <p class="lead">Déméter rapproche ceux qui produisent et ceux qui achètent, avant la récolte, puis fait voyager les produits jusqu’à destination.</p>
+    <figure class="strip" style="--img:url('livraison.jpg');--pos:center 75%"><figcaption>De la ferme à l’acheteur, sans détour.</figcaption></figure>
+    <div class="viz mid" aria-hidden="true">
+      <svg viewBox="0 0 340 250">
+        <rect class="n" x="10" y="14" width="120" height="52" rx="12"/><text x="70" y="38" text-anchor="middle">Producteurs</text><text class="s" x="70" y="54" text-anchor="middle">récoltes annoncées</text>
+        <rect class="d" x="110" y="98" width="120" height="54" rx="12"/><text class="dt" x="170" y="122" text-anchor="middle">Déméter</text><text class="s" x="170" y="139" text-anchor="middle" style="fill:var(--on-primary)">relation + livraison</text>
+        <rect class="n" x="210" y="184" width="120" height="52" rx="12"/><text x="270" y="208" text-anchor="middle">Consommateurs</text><text class="s" x="270" y="224" text-anchor="middle">commandes</text>
+        <path class="l" d="M70 66 C70 92 110 110 112 118"/>
+        <path class="l" d="M228 134 C262 142 270 160 270 182"/>
+      </svg>
+    </div>
+    <div class="two">
+      <div class="card"><h3>La mise en relation</h3><p style="color:var(--muted)">Le producteur annonce ce qu’il va récolter. Le professionnel voit, choisit et réserve au bon moment.</p></div>
+      <div class="card"><h3>La livraison</h3><p style="color:var(--muted)">Nous coordonnons le transport entre l’exploitation et l’acheteur, pour que les produits arrivent à temps et en bon état.</p></div>
+    </div>
+    <div class="teaser"><a href="#producteurs">Vous produisez ? →</a><a href="#consommateurs">Vous achetez ? →</a><a href="#a-propos">Notre ambition →</a></div>
+    <div class="close"><h3>Rejoignez Déméter</h3><p>Producteur, restaurant, hôtel, transformateur ou partenaire : il y a une place pour vous.</p><button type="button" class="btn" data-go="">Rejoindre Déméter</button></div>
+  </div>
+</section>
+</div>
 
-    <!-- 1 bis. CE QUE NOUS FAISONS -->
-    <section class="section-card">
-        <h2 class="section-title">Ce que nous faisons</h2>
-        <p class="section-subtitle">Mettre en relation au bon moment, pour que les récoltes trouvent preneur avant de perdre leur valeur.</p>
+<!-- ============ ONGLET 2 : PRODUCTEURS ============ -->
+<div class="tab" id="tab-producteurs">
+<section class="ph" style="--img:url('producteurs.jpg');--pos:center 45%">
+  <div class="wrap">
+    <p class="eyebrow">Producteurs</p>
+    <h2>Vous cultivez. Le plus dur commence à la récolte.</h2>
+    <p class="lead">Sur le terrain, nous avons rencontré des producteurs qui travaillent toute la saison, puis n’arrivent pas à écouler leur production à temps. Les récoltes périssent, ou partent à bas prix par des intermédiaires.</p>
+    <div class="big">
+      <div><b>46 milliards FCFA</b><span>de pertes annuelles de fruits et légumes au Togo, selon le PNUD, en grande partie faute de conservation et de débouchés.</span></div>
+    </div>
+  </div>
+</section>
 
-        <div class="step-card">
-            <h3 class="step-title">Pour les producteurs</h3>
-            <p class="step-text">Vous annoncez votre récolte à l'avance : produit, quantité, lieu et date. Vous trouvez des acheteurs avant que la récolte ne se dégrade.</p>
-        </div>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Ce que Déméter change pour vous</p>
+    <h2>Votre valeur ajoutée avec Déméter.</h2>
+    <div class="two">
+      <div class="card"><h3>Vendez avant de récolter</h3><p style="color:var(--muted)">Annoncez produit, quantité, lieu et date. Les acheteurs voient votre récolte venir.</p></div>
+      <div class="card"><h3>De nouveaux débouchés</h3><p style="color:var(--muted)">Restaurants, hôtels, transformateurs : des acheteurs professionnels réguliers, au-delà de votre marché habituel.</p></div>
+      <div class="card"><h3>Moins d’intermédiaires</h3><p style="color:var(--muted)">Vous êtes en lien direct avec ceux qui achètent, et vous gardez davantage de la valeur de votre travail.</p></div>
+      <div class="card"><h3>Le transport pris en charge</h3><p style="color:var(--muted)">Nous coordonnons la livraison. Vous vous concentrez sur la culture.</p></div>
+      <div class="card"><h3>Une vue sur la demande</h3><p style="color:var(--muted)">Vous savez ce que les professionnels recherchent et en quelles quantités.</p></div>
+      <div class="card"><h3>Votre exploitation mise en avant</h3><p style="color:var(--muted)">Quand un restaurant montre l’origine de ses produits, c’est aussi votre nom et votre village que l’on retient.</p></div>
+    </div>
+    <div class="close"><h3>Votre prochaine récolte mérite un acheteur.</h3><p>Rejoignez le réseau des producteurs Déméter.</p><button type="button" class="btn" data-go="producteur">Rejoindre Déméter</button></div>
+  </div>
+</section>
+</div>
 
-        <div class="step-card">
-            <h3 class="step-title">Pour les acheteurs professionnels</h3>
-            <p class="step-text">Restaurants, hôtels, transformateurs et revendeurs : vous voyez ce qui sera disponible, vous réservez et vous vous approvisionnez de façon plus fiable.</p>
-        </div>
+<!-- ============ ONGLET 3 : CONSOMMATEURS ============ -->
+<div class="tab" id="tab-consommateurs">
+<section class="ph" style="--img:url('consommateurs.jpg');--pos:center 40%">
+  <div class="wrap">
+    <p class="eyebrow">Restaurants, hôtels, transformateurs</p>
+    <h2>Vous cherchez des producteurs. Trouver le bon est un travail à plein temps.</h2>
+    <p class="lead">Chercher des fournisseurs, multiplier les appels et les déplacements, ne jamais savoir ce qui est vraiment disponible, ni d’où cela vient : s’approvisionner en produits locaux prend du temps que vous n’avez pas.</p>
+  </div>
+</section>
 
-        <div class="step-card">
-            <h3 class="step-title">Pour la livraison</h3>
-            <p class="step-text">Nous coordonnons le transport entre la ferme et l'acheteur, pour que les produits arrivent à temps et en bon état.</p>
-        </div>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Nos services</p>
+    <h2>Ce que nous faisons pour vous.</h2>
+    <div class="log">
+      <div>Vous mettre en relation avec des producteurs</div>
+      <div>Vous montrer disponibilités, quantités et prix</div>
+      <div>Prendre vos commandes</div>
+      <div>Livrer jusqu’à votre établissement</div>
+      <div>Suivre la commande et confirmer la réception</div>
+    </div>
+  </div>
+</section>
 
-        <a href="https://wa.me/22899582583?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20D%C3%A9m%C3%A9ter." class="btn btn-whatsapp btn-whatsapp-center" target="_blank" rel="noopener">En savoir plus sur WhatsApp</a>
-    </section>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Valeur ajoutée</p>
+    <h2>Ce que vous gagnez en plus.</h2>
+    <div class="two">
+      <div class="card"><h3>Une livraison coordonnée</h3><p style="color:var(--muted)">De la ferme à votre cuisine, sans tournée de marché ni course de dernière minute.</p></div>
+      <div class="card"><h3>Une page publique pour votre restaurant</h3><p style="color:var(--muted)">Vos clients y voient que vous achetez auprès de tel village. C’est une publicité pour vous, et la preuve que ce qu’ils mangent est frais et authentique.</p></div>
+      <div class="card"><h3>Vous anticipez</h3><p style="color:var(--muted)">Vous voyez ce qui arrive dans les prochains jours et vous construisez votre carte en conséquence.</p></div>
+      <div class="card"><h3>Vous connaissez l’origine</h3><p style="color:var(--muted)">Producteur et lieu identifiés, pour des produits dont vous pouvez répondre.</p></div>
+    </div>
+    <span class="later">Évolution prévue : QR code d’accès à la page du restaurant.</span>
+    <div class="close"><h3>Servez ce que vous pouvez nommer.</h3><p>Rejoignez Déméter et simplifiez votre approvisionnement.</p><button type="button" class="btn" data-go="restaurant">Rejoindre Déméter</button></div>
+  </div>
+</section>
+</div>
 
-    <!-- 3. LA SOLUTION -->
-    <section class="section-card">
-        <h2 class="section-title">Notre démarche</h2>
-        <p class="section-subtitle">L'application comme point d'entrée d'un écosystème global.</p>
+<!-- ============ ONGLET 4 : À PROPOS ============ -->
+<div class="tab" id="tab-a-propos">
+<section class="ph" style="--img:url('a-propos.jpg');--pos:center 55%">
+  <div class="wrap">
+    <p class="eyebrow">À propos</p>
+    <h2>La chaîne alimentaire mérite mieux que le hasard.</h2>
+    <p class="lead">Entre le champ et l’assiette, tout repose encore beaucoup sur les rencontres, le bouche-à-oreille et les intermédiaires. Ceux qui produisent et ceux qui achètent ne se voient pas. Résultat : des pertes que personne ne mesure vraiment.</p>
+  </div>
+</section>
 
-        <div class="step-card">
-            <span class="step-badge">1. Première démarche</span>
-            <h3 class="step-title">Une application de mise en relation précoce</h3>
-            <p class="step-text">L'agriculteur signale sa récolte 5 jours à l'avance. Les restaurants, transformateurs et revendeurs réservent les produits au bon moment.</p>
-        </div>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Notre ambition</p>
+    <h2>Digitaliser la chaîne alimentaire.</h2>
+    <p class="lead">Chaque échange sur Déméter rend la chaîne un peu plus visible, et nous apprend où elle fuit.</p>
+    <div class="steps s3">
+      <div class="step"><h3>Relier</h3><p>Mettre en relation producteurs et acheteurs, et livrer.</p></div>
+      <div class="step"><h3>Comprendre</h3><p>Analyser les volumes réels, la demande locale, et situer précisément les pertes.</p></div>
+      <div class="step"><h3>Équiper</h3><p>Installer tri, logistique et chambres froides là où et quand ils sont indispensables.</p></div>
+    </div>
+    <p class="note">Notre objectif : réduire d’au moins 25 % les pertes post-récolte.</p>
+    <div class="close"><h3>Construisons-la avec vous.</h3><p>Producteurs, acheteurs, partenaires : la chaîne se bâtit à plusieurs.</p><button type="button" class="btn" data-go="partenaire">Rejoindre Déméter</button></div>
+  </div>
+</section>
+</div>
 
-        <div class="step-card">
-            <span class="step-badge">2. La donnée du terrain</span>
-            <h3 class="step-title">Mesurer pour comprendre</h3>
-            <p class="step-text">L'application permet d'analyser les volumes réels, la demande locale et de cartographier précisément où se situent les pertes.</p>
-        </div>
+<!-- ============ FORMULAIRE (commun aux 4 onglets) ============ -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <h2>Rejoignez Déméter</h2>
+    <p class="lead">Laissez-nous vos coordonnées, nous vous contactons très vite.</p>
+    <div class="pick" id="pick">
+      <button type="button" data-role="producteur">Je suis producteur</button>
+      <button type="button" data-role="restaurant">Je suis un professionnel</button>
+    </div>
+    <form id="demeter-form">
+      <div class="fg"><label for="name">Nom complet</label><input type="text" id="name" name="name" placeholder="Votre nom et prénom" required></div>
+      <div class="fg"><label for="phone">Numéro Téléphone / WhatsApp</label><input type="tel" id="phone" name="phone" placeholder="+228 90 00 00 00" required></div>
+      <div class="fg"><label for="role">Vous êtes :</label>
+        <select id="role" name="role" required>
+          <option value="" disabled selected>Sélectionnez votre profil</option>
+          <option value="producteur">Producteur maraîcher</option>
+          <option value="restaurant">Restaurant / Hôtel</option>
+          <option value="transformateur">Transformateur agroalimentaire</option>
+          <option value="revendeur">Revendeur / Marché</option>
+          <option value="partenaire">Partenaire / Investisseur</option>
+        </select></div>
+      <button type="submit" class="sub">Rejoindre Déméter</button>
+    </form>
+    <a class="wa" href="https://wa.me/22899582583?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20D%C3%A9m%C3%A9ter." target="_blank" rel="noopener">Une question ? Écrivez-nous sur WhatsApp</a>
+  </div>
+</section>
 
-        <div class="step-card">
-            <span class="step-badge">3. Infrastructures ciblées</span>
-            <h3 class="step-title">Tri, logistique et chambres froides</h3>
-            <p class="step-text">Avec le temps, ces données guideront l'installation progressive du tri, de la logistique adaptative et de chambres froides là où elles sont indispensables.</p>
-        </div>
-    </section>
+</main>
 
-    <!-- 4. TERRAIN -->
-    <section class="section-card">
-        <h2 class="section-title">Ancrage sur le terrain</h2>
-        <p class="section-subtitle">Passer progressivement de l'expérimentation à la preuve.</p>
+<footer><p><b>Déméter</b> — Préserver aujourd’hui. Vendre au bon moment.</p></footer>
 
-        <div class="field-card">
-            <span class="field-tag">Phase de test</span>
-            <h3 class="field-title">Validation des hypothèses avec les acteurs locaux</h3>
-            <p class="field-text">Nous expérimentons actuellement notre fonctionnement avec 4 fermes pilotes, ainsi qu'un premier réseau de restaurants et de transformateurs pour adapter l'outil à leurs besoins quotidiens.</p>
-        </div>
+<script>
+// Connexion Google Sheets : inchangée
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwErH3SkDBIZqycy-3PrceCW6C7SaFxromgFYcmmqRnxw6Cjt-fLxb5Z5bs5ywTg6E5/exec";
+const form = document.getElementById("demeter-form");
+const btn = form.querySelector(".sub");
+const roleSel = document.getElementById("role");
+const picks = document.querySelectorAll("#pick button");
 
-        <div class="field-card">
-            <span class="field-tag">Alignement stratégique</span>
-            <h3 class="field-title">Répondre à un besoin reconnu</h3>
-            <p class="field-text">Notre action s'inscrit dans la continuité des travaux d'amélioration de la chaîne d'approvisionnement maraîchère et d'évaluation des besoins en chaîne du froid engagés au Togo.</p>
-        </div>
+/* Onglets (navigation par #accueil, #producteurs, #consommateurs, #a-propos) */
+const TABS = ["accueil", "producteurs", "consommateurs", "a-propos"];
+function showTab() {
+  let h = location.hash.slice(1);
+  if (!TABS.includes(h)) h = "accueil";
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + h));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("act", a.getAttribute("href") === "#" + h));
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", showTab);
+showTab();
 
-        <div class="field-card">
-            <span class="field-tag">Objectif Pilote</span>
-            <h3 class="field-title">Mesurer les premières quantités sauvées</h3>
-            <p class="field-text">L'enjeu immédiat est de prouver ce qui fonctionne, de mesurer précisément le volume de récoltes préservées et d'ajuster l'infrastructure en conséquence.</p>
-        </div>
-    </section>
+/* Boutons « Rejoindre » : descendent au formulaire avec le bon profil */
+function setRole(v) {
+  roleSel.value = v;
+  picks.forEach(b => b.classList.toggle("on", b.dataset.role === v));
+}
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.go) setRole(b.dataset.go);
+  document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+}));
+picks.forEach(b => b.addEventListener("click", () => setRole(b.dataset.role)));
+roleSel.addEventListener("change", () => picks.forEach(b => b.classList.toggle("on", b.dataset.role === roleSel.value)));
 
-    <!-- 5. FORMULAIRE DE CONTACT -->
-    <section class="cta-section" id="contact">
-        <h2 class="cta-title">Rejoignez Déméter</h2>
-        <p class="cta-subtitle">
-            Producteurs, acheteurs ou partenaires : rejoignez la phase pilote et participons ensemble à l'autonomisation alimentaire avec un objectif clair : <strong>réduire d'au moins 25 % les pertes post-récolte</strong>.
-        </p>
-
-        <form id="demeter-form">
-            <div class="form-group">
-                <label for="name">Nom complet</label>
-                <input type="text" id="name" name="name" placeholder="Votre nom et prénom" required>
-            </div>
-
-            <div class="form-group">
-                <label for="phone">Numéro Téléphone / WhatsApp</label>
-                <input type="tel" id="phone" name="phone" placeholder="+228 90 00 00 00" required>
-            </div>
-
-            <div class="form-group">
-                <label for="role">Vous êtes :</label>
-                <select id="role" name="role" required>
-                    <option value="" disabled selected>Sélectionnez votre profil</option>
-                    <option value="producteur">Producteur maraîcher</option>
-                    <option value="restaurant">Restaurant / Hôtel</option>
-                    <option value="transformateur">Transformateur agroalimentaire</option>
-                    <option value="revendeur">Revendeur / Marché</option>
-                    <option value="partenaire">Partenaire / Investisseur</option>
-                </select>
-            </div>
-
-            <button type="submit" class="btn-submit">Rejoindre l'expérimentation</button>
-        </form>
-    </section>
-
-    <footer>
-        <p>© Déméter — Préserver la valeur de nos récoltes.</p>
-    </footer>
-
-    <!-- ENVOI DU FORMULAIRE VERS GOOGLE SHEETS -->
-    <script>
-        // Colle ici l'URL de ton déploiement Apps Script (celle qui finit par /exec)
-        const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwErH3SkDBIZqycy-3PrceCW6C7SaFxromgFYcmmqRnxw6Cjt-fLxb5Z5bs5ywTg6E5/exec";
-
-        const form = document.getElementById("demeter-form");
-        const btn = form.querySelector(".btn-submit");
-
-        form.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            btn.disabled = true;
-            btn.textContent = "Envoi en cours...";
-
-            try {
-                await fetch(URL_SCRIPT, {
-                    method: "POST",
-                    mode: "no-cors",
-                    body: new URLSearchParams(new FormData(form))
-                });
-                form.reset();
-                btn.textContent = "Merci ! Nous vous contactons très vite.";
-            } catch (err) {
-                btn.textContent = "Erreur, réessayez";
-            }
-
-            setTimeout(() => {
-                btn.disabled = false;
-                btn.textContent = "Rejoindre l'expérimentation";
-            }, 4000);
-        });
-    </script>
-
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  btn.disabled = true;
+  btn.textContent = "Envoi en cours...";
+  try {
+    await fetch(URL_SCRIPT, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
+    form.reset();
+    picks.forEach(b => b.classList.remove("on"));
+    btn.textContent = "Merci ! Nous vous contactons très vite.";
+  } catch (err) {
+    btn.textContent = "Erreur, réessayez";
+  }
+  setTimeout(() => { btn.disabled = false; btn.textContent = "Rejoindre Déméter"; }, 4000);
+});
+</script>
 </body>
 </html>
