@@ -121,6 +121,35 @@ nav a.act{color:var(--primary);box-shadow:0 2px 0 var(--accent);padding-bottom:3
 .strip figcaption{color:#fff;font:500 1.05rem Fraunces,Georgia,serif;padding:18px 20px}
 .close,.final{background:linear-gradient(rgba(15,10,6,.62),rgba(15,10,6,.8)),var(--img-close) center/cover no-repeat,var(--deep)}
 @media(min-width:860px){.strip{height:300px}}
+.story{position:relative;height:calc(100vh + 330vh);height:calc(100svh + 330svh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#2a1f18;color:#fff}
+.bg{position:absolute;inset:0;display:block;background:var(--img) var(--pos,center) / cover no-repeat;opacity:0;transition:opacity .9s ease}
+.bg.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,6,.55),rgba(15,10,6,.74))}
+.txt{position:relative;height:100%;padding-top:110px;padding-bottom:50px}
+.slide{position:absolute;left:20px;right:20px;top:50%;margin-top:-20px;transform:translateY(-38%);opacity:0;pointer-events:none;transition:opacity .6s ease,transform .6s ease}
+.slide.on{opacity:1;transform:translateY(-50%)}
+.slide.past{transform:translateY(-62%)}
+.story h1{font-size:clamp(2.3rem,8vw,4rem);letter-spacing:-1px;margin-bottom:16px;color:#fff}
+.story h2{font-size:clamp(1.8rem,6vw,3.2rem);max-width:780px;color:#fff;margin:0}
+.story .eyebrow{color:#efcf82}
+.story .lead{color:rgba(255,255,255,.9)}
+.cnt{display:flex;gap:28px;flex-wrap:wrap}
+.cnt div{flex:1 1 180px}
+.cnt b{display:block;font:600 clamp(3.8rem,17vw,6.8rem)/1 Fraunces,Georgia,serif;color:#fff}
+.cnt span{display:block;margin-top:6px;color:rgba(255,255,255,.88)}
+.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:opacity .4s}
+.dots{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4);transition:all .3s}
+.dots i.on{height:20px;background:#fff}
+.story.flat{height:auto;background:linear-gradient(rgba(15,10,6,.6),rgba(15,10,6,.78)),url('hero-accueil.jpg') center/cover,#2a1f18}
+.story.flat .stage{position:relative;height:auto;padding:70px 0;background:none}
+.story.flat .bgs,.story.flat .shade,.story.flat .dots,.story.flat .hint{display:none}
+.story.flat .txt{height:auto;padding:0 20px}
+.story.flat .slide{position:static;opacity:1;transform:none;margin:0 0 36px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.slide,.bg{transition:none}}
 </style>
 </head>
 <body>
@@ -142,34 +171,31 @@ nav a.act{color:var(--primary);box-shadow:0 2px 0 var(--accent);padding-bottom:3
 
 <!-- ============ ONGLET 1 : ACCUEIL ============ -->
 <div class="tab on" id="tab-accueil">
-<section class="hero ph" style="--img:url('hero-accueil.jpg');--pos:center 40%">
-  <div class="wrap">
-    <p class="eyebrow">Préserver aujourd’hui. Vendre au bon moment.</p>
-    <h1>Derrière chaque assiette, il y a un champ.</h1>
-    <p class="lead">Déméter connecte les producteurs agricoles aux restaurants, hôtels et transformateurs du Togo, et organise la livraison de la ferme à l’acheteur.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="eyebrow">Le constat</p>
-    <h2>Des récoltes qui perdent leur valeur avant de trouver preneur.</h2>
-    <p class="lead">Dans la région des Savanes, les pertes de tomates atteignent des niveaux que peu de métiers pourraient supporter.</p>
-    <div class="big">
-      <div><b>42 %</b><span>de pertes pendant la grande saison.</span></div>
-      <div><b>90 %</b><span>de pertes pendant la petite saison.</span></div>
+<section class="story" id="story">
+  <div class="stage">
+    <div class="bgs">
+      <i class="bg on" style="--img:url('hero-accueil.jpg');--pos:center 40%"></i>
+      <i class="bg" style="--img:url('constat.jpg');--pos:center 60%"></i>
+      <i class="bg" style="--img:url('livraison.jpg');--pos:center 72%"></i>
     </div>
-    <p class="note">Une fois récoltée, une tomate doit trouver un acheteur, être triée et transportée, vite. Sans coordination, la valeur s’évapore.</p>
-    <figure class="strip" style="--img:url('constat.jpg');--pos:center 60%"><figcaption>Des récoltes qui attendent un acheteur.</figcaption></figure>
+    <div class="shade"></div>
+    <div class="wrap txt">
+      <div class="slide on" data-bg="0"><p class="eyebrow">Préserver aujourd’hui. Vendre au bon moment.</p><h1>Derrière chaque assiette, il y a un champ.</h1><p class="lead">Déméter connecte les producteurs agricoles aux restaurants, hôtels et transformateurs du Togo.</p></div>
+      <div class="slide" data-bg="1"><h2>Chaque saison, des récoltes entières perdent leur valeur avant de trouver preneur.</h2></div>
+      <div class="slide" data-bg="1"><p class="eyebrow">Région des Savanes · tomates</p><div class="cnt"><div><b data-count="42">0 %</b><span>de pertes en grande saison</span></div><div><b data-count="90">0 %</b><span>en petite saison</span></div></div></div>
+      <div class="slide" data-bg="2"><h2>Déméter relie ceux qui produisent à ceux qui achètent.</h2></div>
+      <div class="slide" data-bg="2"><h2>Et organise la livraison, de la ferme à l’acheteur.</h2></div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="hint">Faites défiler ↓</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <p class="eyebrow">Notre solution</p>
-    <h2>Mettre en relation. Livrer.</h2>
+    <h2>Un seul parcours, de la récolte à la livraison.</h2>
     <p class="lead">Déméter rapproche ceux qui produisent et ceux qui achètent, avant la récolte, puis fait voyager les produits jusqu’à destination.</p>
-    <figure class="strip" style="--img:url('livraison.jpg');--pos:center 75%"><figcaption>De la ferme à l’acheteur, sans détour.</figcaption></figure>
     <div class="viz mid" aria-hidden="true">
       <svg viewBox="0 0 340 250">
         <rect class="n" x="10" y="14" width="120" height="52" rx="12"/><text x="70" y="38" text-anchor="middle">Producteurs</text><text class="s" x="70" y="54" text-anchor="middle">récoltes annoncées</text>
@@ -332,6 +358,7 @@ function showTab() {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + h));
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("act", a.getAttribute("href") === "#" + h));
   window.scrollTo(0, 0);
+  window.dispatchEvent(new Event("tabchange"));
 }
 window.addEventListener("hashchange", showTab);
 showTab();
@@ -362,6 +389,62 @@ form.addEventListener("submit", async (e) => {
   }
   setTimeout(() => { btn.disabled = false; btn.textContent = "Rejoindre Déméter"; }, 4000);
 });
+
+/* Scrollytelling de l'accueil + apparitions douces */
+const story = document.getElementById("story");
+const slides = story.querySelectorAll(".slide");
+const bgs = story.querySelectorAll(".bg");
+const dots = story.querySelectorAll(".dots i");
+const hint = story.querySelector(".hint");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur = -1, raf = 0;
+
+function runCount() {
+  story.querySelectorAll("[data-count]").forEach(el => {
+    const t = +el.dataset.count, t0 = performance.now();
+    (function f(now) {
+      const k = Math.min(1, (now - t0) / 1400);
+      el.textContent = Math.round(t * (1 - Math.pow(1 - k, 3))) + " %";
+      if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  });
+}
+function storyTick() {
+  raf = 0;
+  if (story.offsetParent === null) return;
+  const total = story.offsetHeight - window.innerHeight;
+  const p = Math.min(0.999, Math.max(0, -story.getBoundingClientRect().top / total));
+  const i = Math.floor(p * slides.length);
+  if (i === cur) return;
+  cur = i;
+  slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("past", k < i); });
+  bgs.forEach((b, k) => b.classList.toggle("on", k === +slides[i].dataset.bg));
+  dots.forEach((d, k) => d.classList.toggle("on", k === i));
+  hint.style.opacity = i === 0 ? 1 : 0;
+  if (i === 2) runCount();
+}
+function queueTick() { if (!raf) raf = requestAnimationFrame(storyTick); }
+
+if (reduce) {
+  story.classList.add("flat");
+  story.querySelectorAll("[data-count]").forEach(el => el.textContent = el.dataset.count + " %");
+} else {
+  window.addEventListener("scroll", queueTick, { passive: true });
+  window.addEventListener("resize", queueTick);
+  window.addEventListener("tabchange", () => { cur = -1; queueTick(); });
+  queueTick();
+}
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".card,.step,.log div,.big>div,.viz,.close,.teaser,.note,.later,.ph .wrap>*").forEach(el => {
+    el.classList.add("rv");
+    el.style.transitionDelay = (Array.prototype.indexOf.call(el.parentNode.children, el) % 4 * 90) + "ms";
+    io.observe(el);
+  });
+}
 </script>
 </body>
 </html>
