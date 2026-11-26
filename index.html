@@ -318,7 +318,7 @@ nav a.act{color:var(--primary);box-shadow:0 2px 0 var(--accent);padding-bottom:3
     <p class="lead">Laissez-nous vos coordonnées, nous vous contactons très vite.</p>
     <div class="pick" id="pick">
       <button type="button" data-role="producteur">Je suis producteur</button>
-      <button type="button" data-role="restaurant">Je suis un professionnel</button>
+      <button type="button" data-role="restaurant">Je suis consommateur (restaurant, transformateur, hôtel…)</button>
     </div>
     <form id="demeter-form">
       <div class="fg"><label for="name">Nom complet</label><input type="text" id="name" name="name" placeholder="Votre nom et prénom" required></div>
@@ -350,6 +350,26 @@ const btn = form.querySelector(".sub");
 const roleSel = document.getElementById("role");
 const picks = document.querySelectorAll("#pick button");
 
+/* Mesure d'audience : renseigne ton code GoatCounter ici (ex. "demeter"). Vide = désactivé. */
+const GC_CODE = "proem";
+function track(path, title, isEvent) {
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: !!isEvent });
+}
+function trackTab() {
+  const h = location.hash.slice(1) || "accueil";
+  track("/" + h, "Déméter — " + h, false);
+}
+if (GC_CODE) {
+  window.goatcounter = { no_onload: true };
+  const g = document.createElement("script");
+  g.async = true;
+  g.src = "//gc.zgo.at/count.js";
+  g.dataset.goatcounter = "https://" + GC_CODE + ".goatcounter.com/count";
+  g.onload = trackTab;
+  document.head.appendChild(g);
+  window.addEventListener("tabchange", trackTab);
+}
+
 /* Onglets (navigation par #accueil, #producteurs, #consommateurs, #a-propos) */
 const TABS = ["accueil", "producteurs", "consommateurs", "a-propos"];
 function showTab() {
@@ -369,6 +389,7 @@ function setRole(v) {
   picks.forEach(b => b.classList.toggle("on", b.dataset.role === v));
 }
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+  track("clic-rejoindre-" + (b.dataset.go || "general"), "Clic Rejoindre", true);
   if (b.dataset.go) setRole(b.dataset.go);
   document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
 }));
@@ -381,6 +402,7 @@ form.addEventListener("submit", async (e) => {
   btn.textContent = "Envoi en cours...";
   try {
     await fetch(URL_SCRIPT, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
+    track("inscription-" + roleSel.value, "Inscription " + roleSel.value, true);
     form.reset();
     picks.forEach(b => b.classList.remove("on"));
     btn.textContent = "Merci ! Nous vous contactons très vite.";
